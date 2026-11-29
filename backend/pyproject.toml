@@ -1,0 +1,28 @@
+[project]
+name = "backend"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "ronakmaheshwari", email = "ronakmaheshwari077@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "alembic>=1.20.1",
+    "asyncpg>=0.32.0",
+    "bullmq>=3.7.0",
+    "fastapi>=0.115.0",
+    "pydantic-settings>=2.16.3",
+    "pyjwt>=2.15.1",
+    "python-dotenv>=1.2.4",
+    "redis[hiredis]>=8.1.0",
+    "sqlalchemy[asyncio]>=2.0",
+    "uvicorn>=0.34.0",
+]
+
+[project.scripts]
+dev = "backend.server:main"
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
