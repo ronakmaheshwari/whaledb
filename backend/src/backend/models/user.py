@@ -20,11 +20,11 @@ class User(Base, UUIDMixin, TimestampMixin):
         String,
         unique=True,
         index=True
-    ),
+    )
     password_hash: Mapped[str] = mapped_column(
         String,
-    ),
-    user_status: Mapped[Status] = mapped_column(SAEnum(Status), default=Status.UNVERIFIED),
+    )
+    user_status: Mapped[Status] = mapped_column(SAEnum(Status), default=Status.UNVERIFIED)
     projects: Mapped[list["Projects"]] = relationship(
         back_populates="user"
     )

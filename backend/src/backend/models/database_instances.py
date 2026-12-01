@@ -1,0 +1,35 @@
+from backend.models.base import UUIDMixin, Base, TimestampMixin
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy import ForeignKey, Text, String, Integer, Enum as SAEnum
+from typing import TYPE_CHECKING
+import enum
+
+if TYPE_CHECKING:
+    from backend.models.projects import Projects
+
+class Database_Status(str, enum.Enum):
+    ACTIVE = "ACTIVE"
+    INACTIVE = "INACTIVE"
+    DELETED = "DELETED"
+
+class Database_instance(Base, UUIDMixin, TimestampMixin):
+    __tablename__ = "database_instance"
+    project_id: Mapped[str] = mapped_column (
+        ForeignKey(
+            "projects.id",
+            ondelete="CASCADE"
+        ),
+        nullable=False
+    )
+    project: Mapped["Projects"] = relationship(back_populates="databases")
+    name: Mapped[str] = mapped_column(Text)
+    postgres_version: Mapped[str] = mapped_column(String)
+    container_id: Mapped[str] = mapped_column(String)
+    volume_name: Mapped[str] = mapped_column(Text)
+    internal_hostname: Mapped[str] = mapped_column(String)
+    host_port: Mapped[int] = mapped_column(Integer)
+    secret_ref: Mapped[str] = mapped_column(String)
+    status: Mapped[Database_Status] = mapped_column(
+        SAEnum(Database_Status),
+        default=Database_Status.ACTIVE
+    )
