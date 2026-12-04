@@ -13,6 +13,7 @@ dependencies = [
     "bullmq>=3.7.0",
     "fastapi>=0.115.0",
     "psycopg[binary]>=3.3.9",
+    "pwdlib[argon2]>=0.4.2",
     "pydantic-settings>=2.16.3",
     "pyjwt>=2.15.1",
     "python-dotenv>=1.2.4",
