@@ -1,6 +1,7 @@
 import math
 import random
 
+
 def token_generator(length: str) -> str:
     alphabets = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
     otp = ""

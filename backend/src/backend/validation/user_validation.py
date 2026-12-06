@@ -1,6 +1,7 @@
 import enum
-from typing import Optional
+
 from pydantic import BaseModel, EmailStr, Field
+
 
 class User_Status_Enum(str, enum.Enum):
     ACTIVE = "ACTIVE"
@@ -11,8 +12,15 @@ class User_Status_Enum(str, enum.Enum):
 
 class Create_User(BaseModel):
     email: EmailStr
-    password: str = Field(min_length=2, max_length=32)
+    password: str = Field(min_length=5, max_length=32)
     
 class Login_User(BaseModel):
     email: EmailStr
-    password: str = Field(min_length=2, max_length=32)
+    password: str = Field(min_length=5, max_length=32)
+
+class ForgetPasswordRequest(BaseModel):
+    email: EmailStr
+
+class ResetPasswordRequest(BaseModel):
+    token: str
+    new_password: str = Field(min_length=5, max_length=32)

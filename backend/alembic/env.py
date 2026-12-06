@@ -1,15 +1,11 @@
 from logging.config import fileConfig
 
-from sqlalchemy import create_engine, text
+from sqlalchemy import create_engine, pool, text
 from sqlalchemy.engine import make_url
-from sqlalchemy import pool
 
 from alembic import context
 from backend.core.config import settings
 from backend.models.base import Base
-from backend.models.user import User
-from backend.models.projects import Projects
-from backend.models.database_instances import Database_instance
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.

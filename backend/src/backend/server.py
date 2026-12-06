@@ -1,12 +1,14 @@
-from fastapi import FastAPI, Depends
-from fastapi.middleware.cors import CORSMiddleware
-from backend.core.database import get_db, SessionLocal
-from sqlalchemy.ext.asyncio import AsyncSession
 from typing import Annotated
+
+import uvicorn
+from fastapi import Depends, FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from backend.core.database import get_db
 from backend.routes.router import router
-import uvicorn
 
 app = FastAPI()
 db_session = Annotated[AsyncSession, Depends(get_db)]

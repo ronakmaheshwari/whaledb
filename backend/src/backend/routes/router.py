@@ -1,6 +1,9 @@
 from typing import TypedDict
+
 from fastapi import APIRouter
+
 from backend.routes import user_router
+
 
 class RouterConfig(TypedDict):
     path: str

@@ -1,11 +1,13 @@
-from sqlalchemy.orm import Mapped, mapped_column, relationship
-from sqlalchemy import ForeignKey, Text
-from backend.models.base import UUIDMixin, TimestampMixin, Base
 from typing import TYPE_CHECKING
 
+from sqlalchemy import ForeignKey, Text
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from backend.models.base import Base, TimestampMixin, UUIDMixin
+
 if TYPE_CHECKING:
-    from backend.models.user import User
     from backend.models.database_instances import Database_instance
+    from backend.models.user import User
 
 class Projects(Base, UUIDMixin, TimestampMixin):
     __tablename__ = "projects"

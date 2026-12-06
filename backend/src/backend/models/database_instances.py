@@ -1,8 +1,11 @@
-from backend.models.base import UUIDMixin, Base, TimestampMixin
-from sqlalchemy.orm import Mapped, mapped_column, relationship
-from sqlalchemy import ForeignKey, Text, String, Integer, Enum as SAEnum
-from typing import TYPE_CHECKING
 import enum
+from typing import TYPE_CHECKING
+
+from sqlalchemy import Enum as SAEnum
+from sqlalchemy import ForeignKey, Integer, String, Text
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from backend.models.base import Base, TimestampMixin, UUIDMixin
 
 if TYPE_CHECKING:
     from backend.models.projects import Projects
