@@ -1,10 +1,11 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter
+
 from backend.controllers.user_controller import (
-    login_user,
-    register_user,
     forget_password,
     get_user,
+    login_user,
     new_password,
+    register_user,
 )
 
 user_router = APIRouter()

@@ -10,7 +10,12 @@ from backend.models.user import User as DBUser
 from backend.utils.auth import hash, jwt
 from backend.utils.auth.middleware import get_current_user
 from backend.utils.token_generator import token_generator
-from backend.validation.user_validation import Create_User, Login_User, ForgetPasswordRequest, ResetPasswordRequest
+from backend.validation.user_validation import (
+    Create_User,
+    ForgetPasswordRequest,
+    Login_User,
+    ResetPasswordRequest,
+)
 
 db_session = Annotated[AsyncSession, Depends(get_db)]
 
