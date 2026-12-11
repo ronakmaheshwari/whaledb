@@ -106,3 +106,17 @@ def restart_postgres_container(database_id: str):
     except docker.errors.APIError as e:
         logger.error(f"Docker API error while restarting {container_name}: {e}")
         raise
+
+def delete_postgres_container(database_id: str):
+    container_name = f"whaledb-{database_id}"
+    try:
+        container = docker_client.containers.get(container_name)
+        container.kill()
+        logger.info(f"{container_name} killed successfully")
+    except docker.errors.NotFound:
+        logger.warning(f"{container_name} not found. Cannot restart.")
+        return
+
+    except docker.errors.APIError as e:
+        logger.error(f"Docker API error while restarting {container_name}: {e}")
+        raise
