@@ -1,11 +1,18 @@
-from backend.provisioner.docker import docker_client
+from backend.provisioner.docker import docker, docker_client
 
 
 def create_volume(database_id: str):
-    return docker_client.volumes.create(
-        name="whaledb-{database_id}",
-        labels={
-            "managed_by": "minineon",
-            "database_id": database_id,
-        },
-    )
+    volume_name = f"whaledb-{database_id}"
+    try:
+        return docker_client.volumes.get(volume_name)
+    except docker.errors.NotFound:
+        return docker_client.volumes.create(
+            name=volume_name,
+            labels={
+                "managed_by": "whaledb",
+                "database_id": database_id,
+            },
+        )
+    except docker.errors.APIError as e:
+        print(f"Docker API error while managing volume {volume_name}: {e}")
+        raise
