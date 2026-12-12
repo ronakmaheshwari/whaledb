@@ -1,10 +1,10 @@
-from fastapi.logger import logger
-from sqlalchemy import select
-
 from backend.core.database import SessionLocal
 from backend.models.database_instances import Database_instance as DBDatabase
+from backend.models.database_instances import Database_Status
 from backend.provisioner.containers import stop_postgres_container
 from backend.validation.queue_job_validation import RestartJobQuery
+from fastapi.logger import logger
+from sqlalchemy import select
 
 
 async def handle_stop_database(job: RestartJobQuery):
@@ -21,6 +21,9 @@ async def handle_stop_database(job: RestartJobQuery):
                 raise LookupError(f"Database instance {database_id} was not found")
     
             stop_postgres_container(database_id)
+            database.status = Database_Status.INACTIVE
+            await db.commit()
+            await db.refresh(database)
     
             return {
                 "database_id": database_id,

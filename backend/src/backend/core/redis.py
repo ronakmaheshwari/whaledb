@@ -1,5 +1,4 @@
 import redis.asyncio as redis
-
 from backend.core.config import settings
 
 r = redis.Redis(

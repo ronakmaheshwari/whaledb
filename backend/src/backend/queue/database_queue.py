@@ -1,8 +1,16 @@
+from enum import StrEnum
+
 from bullmq import Queue
 
 from backend.core.redis import r
 
 DATABASE_QUEUE = "database_provisioning"
+
+class DatabaseAction(StrEnum):
+  CREATE = "create-database"
+  RESTART = "restart-database"
+  STOP = "stop-database"
+  DELETE = "delete-database"
 
 database_queue = Queue(
     DATABASE_QUEUE,
@@ -25,10 +33,11 @@ async def enqueue_database_creation(
     database_id: str,
     project_id: str,
     postgres_version: str,
+    action_type: DatabaseAction
 ):
     try:
         job = database_queue.add(
-            "create-database",
+            action_type,
             {
                 "database_id": database_id,
                 "project_id": project_id,

@@ -1,7 +1,6 @@
 from datetime import UTC, datetime, timedelta
 
 import jwt
-
 from backend.core.config import settings
 
 

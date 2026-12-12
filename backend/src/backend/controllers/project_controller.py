@@ -1,15 +1,14 @@
 from typing import Annotated
 
-from fastapi import Depends, status
-from fastapi.responses import JSONResponse
-from sqlalchemy import select
-from sqlalchemy.ext.asyncio import AsyncSession
-
 from backend.core.database import get_db
 from backend.models.database_instances import Database_instance as DBDatabase_instance
 from backend.models.projects import Projects as DBProject
 from backend.utils.auth.middleware import get_current_user
 from backend.validation.project_validation import Add_project
+from fastapi import Depends, status
+from fastapi.responses import JSONResponse
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 
 db_session = Annotated[AsyncSession, Depends(get_db)]
 

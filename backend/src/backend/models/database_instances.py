@@ -14,6 +14,7 @@ class Database_Status(str, enum.Enum):
     ACTIVE = "ACTIVE"
     INACTIVE = "INACTIVE"
     DELETED = "DELETED"
+    PROVISIONING = "PROVISIONING"
 
 class Database_instance(Base, UUIDMixin, TimestampMixin):
     __tablename__ = "database_instance"
@@ -34,5 +35,5 @@ class Database_instance(Base, UUIDMixin, TimestampMixin):
     secret_ref: Mapped[str] = mapped_column(String)
     status: Mapped[Database_Status] = mapped_column(
         SAEnum(Database_Status),
-        default=Database_Status.ACTIVE
+        default=Database_Status.PROVISIONING
     )
