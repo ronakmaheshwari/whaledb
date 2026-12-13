@@ -3,7 +3,7 @@ from backend.models.database_instances import Database_instance as DBDatabase
 from backend.models.database_instances import Database_Status
 from backend.models.projects import Projects
 from backend.provisioner.containers import create_postgres_container
-from backend.provisioner.volume import create_volume
+from backend.provisioner.volume import create_volume, get_volume_name
 from backend.validation.queue_job_validation import JobQuery
 from fastapi.logger import logger
 from sqlalchemy import select
@@ -49,6 +49,7 @@ async def handle_create_database(job):
 
         database.container_id = container.id
         database.status = Database_Status.ACTIVE
+        database.volume_name = get_volume_name(database_id)
         await db.commit()
         await db.refresh(database)
 

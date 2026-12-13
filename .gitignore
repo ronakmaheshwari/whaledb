@@ -9,4 +9,12 @@ wheels/
 # Virtual environments
 .venv
 
+# Node
+node_modules/
+
 .env
+
+.ruff_cache
+
+core
+core.*

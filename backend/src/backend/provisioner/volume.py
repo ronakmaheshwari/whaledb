@@ -1,8 +1,10 @@
 from backend.provisioner.docker import docker, docker_client
 
+def get_volume_name(database_id: str):
+    return f"whaledb-{database_id}"
 
 def create_volume(database_id: str):
-    volume_name = f"whaledb-{database_id}"
+    volume_name = get_volume_name(database_id)
     try:
         return docker_client.volumes.get(volume_name)
     except docker.errors.NotFound:

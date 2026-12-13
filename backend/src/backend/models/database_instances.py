@@ -28,9 +28,9 @@ class Database_instance(Base, UUIDMixin, TimestampMixin):
     project: Mapped["Projects"] = relationship(back_populates="databases")
     name: Mapped[str] = mapped_column(Text)
     postgres_version: Mapped[str] = mapped_column(String)
-    container_id: Mapped[str] = mapped_column(String)
-    volume_name: Mapped[str] = mapped_column(Text)
-    internal_hostname: Mapped[str] = mapped_column(String)
+    container_id: Mapped["str | None"] = mapped_column(String, nullable=True)
+    volume_name: Mapped["str | None"] = mapped_column(Text, nullable=True)
+    internal_hostname: Mapped["str | None"] = mapped_column(String, nullable=True)
     host_port: Mapped[int] = mapped_column(Integer)
     secret_ref: Mapped[str] = mapped_column(String)
     status: Mapped[Database_Status] = mapped_column(
