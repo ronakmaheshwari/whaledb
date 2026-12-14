@@ -1,13 +1,23 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/archivo";
 @import "@fontsource-variable/jetbrains-mono";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-heading: var(--font-mono);
-    --font-mono: 'JetBrains Mono Variable', monospace;
+    --font-display: "Fraunces Variable", "Fraunces", Georgia, "Times New Roman", serif;
+    --font-sans: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+    --font-heading: var(--font-display);
+
+    --color-newsprint: var(--newsprint);
+    --color-press-blue: var(--press-blue);
+    --color-press-red: var(--press-red);
+    --color-steel: var(--steel);
+
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -39,92 +49,208 @@
     --color-card: var(--card);
     --color-foreground: var(--foreground);
     --color-background: var(--background);
-    --radius-sm: calc(var(--radius) * 0.6);
-    --radius-md: calc(var(--radius) * 0.8);
-    --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) * 1.4);
-    --radius-2xl: calc(var(--radius) * 1.8);
-    --radius-3xl: calc(var(--radius) * 2.2);
-    --radius-4xl: calc(var(--radius) * 2.6);
+    --radius-sm: 0px;
+    --radius-md: 0px;
+    --radius-lg: 0px;
+    --radius-xl: 0px;
+    --radius-2xl: 0px;
+    --radius-3xl: 0px;
+    --radius-4xl: 0px;
 }
 
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+    --newsprint: #f5f0e6;
+    --press-blue: #1d3557;
+    --press-red: #e63946;
+    --steel: #457b9d;
+    --art-ink: var(--press-blue);
+
+    --background: var(--newsprint);
+    --foreground: var(--press-blue);
+    --card: color-mix(in oklab, var(--newsprint) 95%, var(--steel));
+    --card-foreground: var(--press-blue);
+    --popover: color-mix(in oklab, var(--newsprint) 97%, var(--steel));
+    --popover-foreground: var(--press-blue);
+    --primary: var(--press-blue);
+    --primary-foreground: var(--newsprint);
+    --secondary: color-mix(in oklab, var(--steel) 16%, var(--newsprint));
+    --secondary-foreground: var(--press-blue);
+    --muted: color-mix(in oklab, var(--press-blue) 7%, var(--newsprint));
+    --muted-foreground: color-mix(in oklab, var(--press-blue) 45%, var(--steel));
+    --accent: color-mix(in oklab, var(--press-red) 14%, var(--newsprint));
+    --accent-foreground: var(--press-blue);
+    --destructive: color-mix(in oklab, var(--press-red) 72%, var(--press-blue));
+    --border: color-mix(in oklab, var(--press-blue) 24%, var(--newsprint));
+    --input: color-mix(in oklab, var(--press-blue) 34%, var(--newsprint));
+    --ring: var(--press-red);
+    --chart-1: var(--press-blue);
+    --chart-2: var(--press-red);
+    --chart-3: var(--steel);
+    --chart-4: color-mix(in oklab, var(--press-blue) 55%, var(--steel));
+    --chart-5: color-mix(in oklab, var(--press-red) 55%, var(--steel));
+    --radius: 0px;
+    --sidebar: color-mix(in oklab, var(--press-blue) 8%, var(--newsprint));
+    --sidebar-foreground: var(--press-blue);
+    --sidebar-primary: var(--press-blue);
+    --sidebar-primary-foreground: var(--newsprint);
+    --sidebar-accent: color-mix(in oklab, var(--press-blue) 15%, var(--newsprint));
+    --sidebar-accent-foreground: var(--press-blue);
+    --sidebar-border: color-mix(in oklab, var(--press-blue) 26%, var(--newsprint));
+    --sidebar-ring: var(--press-red);
 }
 
 .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+    --art-ink: var(--newsprint);
+    --background: var(--press-blue);
+    --foreground: var(--newsprint);
+    --card: color-mix(in oklab, var(--press-blue) 85%, var(--steel));
+    --card-foreground: var(--newsprint);
+    --popover: color-mix(in oklab, var(--press-blue) 90%, var(--steel));
+    --popover-foreground: var(--newsprint);
+    --primary: var(--press-red);
+    --primary-foreground: var(--newsprint);
+    --secondary: color-mix(in oklab, var(--press-blue) 68%, var(--steel));
+    --secondary-foreground: var(--newsprint);
+    --muted: color-mix(in oklab, var(--press-blue) 76%, var(--steel));
+    --muted-foreground: color-mix(in oklab, var(--newsprint) 75%, var(--steel));
+    --accent: color-mix(in oklab, var(--press-blue) 62%, var(--press-red));
+    --accent-foreground: var(--newsprint);
+    --destructive: color-mix(in oklab, var(--press-red) 68%, var(--newsprint));
+    --border: color-mix(in oklab, var(--newsprint) 22%, transparent);
+    --input: color-mix(in oklab, var(--newsprint) 26%, transparent);
+    --ring: var(--steel);
+    --chart-1: var(--newsprint);
+    --chart-2: color-mix(in oklab, var(--press-red) 70%, var(--newsprint));
+    --chart-3: var(--steel);
+    --chart-4: color-mix(in oklab, var(--steel) 60%, var(--newsprint));
+    --chart-5: color-mix(in oklab, var(--press-red) 50%, var(--steel));
+    --sidebar: color-mix(in oklab, var(--press-blue) 92%, var(--steel));
+    --sidebar-foreground: var(--newsprint);
+    --sidebar-primary: var(--press-red);
+    --sidebar-primary-foreground: var(--newsprint);
+    --sidebar-accent: color-mix(in oklab, var(--press-blue) 74%, var(--steel));
+    --sidebar-accent-foreground: var(--newsprint);
+    --sidebar-border: color-mix(in oklab, var(--newsprint) 20%, transparent);
+    --sidebar-ring: var(--steel);
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
+    * {
+        @apply border-border outline-ring/50;
     }
-  body {
-    @apply bg-background text-foreground;
+    html {
+        @apply font-sans antialiased;
+        -webkit-font-smoothing: antialiased;
     }
-  html {
-    @apply font-mono;
+    body {
+        @apply bg-background text-foreground;
+        background-image:
+            repeating-linear-gradient(
+                97deg,
+                color-mix(in srgb, var(--press-blue) 3.5%, transparent) 0 1px,
+                transparent 1px 5px
+            ),
+            repeating-linear-gradient(
+                7deg,
+                color-mix(in srgb, var(--press-red) 2.5%, transparent) 0 1px,
+                transparent 1px 7px
+            );
+    }
+    h1,
+    h2,
+    h3,
+    h4 {
+        @apply font-heading;
+    }
+    ::selection {
+        background: var(--press-red);
+        color: var(--newsprint);
+    }
+}
+
+@utility halftone-blue {
+    background-image: radial-gradient(
+        circle at center,
+        var(--press-blue) 1.1px,
+        transparent 1.5px
+    );
+    background-size: 6px 6px;
+}
+
+@utility halftone-red {
+    background-image: radial-gradient(
+        circle at center,
+        var(--press-red) 1.1px,
+        transparent 1.5px
+    );
+    background-size: 6px 6px;
+}
+
+@utility halftone-steel {
+    background-image: radial-gradient(
+        circle at center,
+        var(--steel) 1.1px,
+        transparent 1.5px
+    );
+    background-size: 6px 6px;
+}
+
+@utility halftone-fine {
+    background-size: 4px 4px;
+}
+
+@utility halftone-coarse {
+    background-size: 9px 9px;
+}
+
+@utility ink-register {
+    text-shadow:
+        -0.03em 0.018em 0 color-mix(in oklab, var(--steel) 65%, transparent),
+        0.03em -0.018em 0 color-mix(in oklab, var(--press-red) 45%, transparent);
+}
+
+@utility press-edge {
+    box-shadow: 5px 5px 0 0 var(--press-blue);
+}
+
+@utility press-edge-red {
+    box-shadow: 5px 5px 0 0 var(--press-red);
+}
+
+@utility press-edge-steel {
+    box-shadow: 5px 5px 0 0 var(--steel);
+}
+
+@utility press-edge-sm {
+    box-shadow: 3px 3px 0 0 var(--press-blue);
+}
+
+@utility press-edge-sm-red {
+    box-shadow: 3px 3px 0 0 var(--press-red);
+}
+
+@utility rule-ink {
+    border-color: color-mix(in oklab, var(--press-blue) 45%, transparent);
+}
+
+@utility rule-red {
+    border-color: color-mix(in oklab, var(--press-red) 55%, transparent);
+}
+
+@utility negative-tracking {
+    letter-spacing: -0.035em;
+}
+
+@utility small-caps-label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+@utility no-scrollbar {
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+        display: none;
     }
 }

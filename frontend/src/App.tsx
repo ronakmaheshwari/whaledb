@@ -1,20 +1,50 @@
-import { Button } from "@/components/ui/button"
+import { Route, Routes } from "react-router-dom"
+
+import { AppShell } from "@/components/layout/app-shell"
+import { ProtectedRoute } from "@/components/protected-route"
+import { ScrollManager } from "@/components/scroll-manager"
+import { DashboardPage } from "@/pages/dashboard"
+import { DatabaseDetailPage } from "@/pages/database-detail"
+import { DocsPage } from "@/pages/docs"
+import { ForgotPasswordPage } from "@/pages/forgot-password"
+import { LandingPage } from "@/pages/landing"
+import { LoginPage } from "@/pages/login"
+import { NotFoundPage } from "@/pages/not-found"
+import { ProjectDetailPage } from "@/pages/project-detail"
+import { ResetPasswordPage } from "@/pages/reset-password"
+import { SettingsPage } from "@/pages/settings"
+import { SignupPage } from "@/pages/signup"
 
 export function App() {
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
-    </div>
+    <>
+      <ScrollManager />
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/docs" element={<DocsPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/signup" element={<SignupPage />} />
+        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+        <Route path="/reset-password" element={<ResetPasswordPage />} />
+
+        <Route element={<ProtectedRoute />}>
+          <Route path="/app" element={<AppShell />}>
+            <Route index element={<DashboardPage />} />
+            <Route
+              path="projects/:projectId"
+              element={<ProjectDetailPage />}
+            />
+            <Route
+              path="databases/:databaseId"
+              element={<DatabaseDetailPage />}
+            />
+            <Route path="settings" element={<SettingsPage />} />
+          </Route>
+        </Route>
+
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </>
   )
 }
 
