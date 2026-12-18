@@ -20,4 +20,4 @@ core.*
 
 # Node / frontend (not needed by backend image)
 **/node_modules
-frontend
+**/dist

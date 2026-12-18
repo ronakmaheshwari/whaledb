@@ -28,9 +28,9 @@ services:
     networks:
       - whaledb
   backend:
-    build: 
-      context: ./infrastructure/docker/backend
-      dockerfile: Dockerfile
+    build:
+      context: .
+      dockerfile: infrastructure/docker/backend/Dockerfile
     restart: unless-stopped
     ports:
       - "8000:8000/tcp"
@@ -49,8 +49,11 @@ services:
     restart: unless-stopped
     command:
       - "--api.dashboard=true"
+      - "--api.insecure=true"
+
       - "--providers.docker=true"
       - "--providers.docker.exposedbydefault=false"
+
       - "--entrypoints.web.address=:80"
     ports:
       - "80:80"
@@ -60,9 +63,9 @@ services:
     networks:
       - whaledb
   frontend:
-    build: 
-      context: ./infrastructure/docker/frontend
-      dockerfile: Dockerfile
+    build:
+      context: .
+      dockerfile: infrastructure/docker/frontend/Dockerfile
     restart: unless-stopped
     labels:
       - "traefik.enable=true"
