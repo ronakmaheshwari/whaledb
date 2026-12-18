@@ -1,0 +1,79 @@
+services:
+  db-metadata:
+    container_name: whaledb-metadata
+    image: postgres:latest
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    env_file:
+      - backend/.env
+    ports:
+      - "5432:5432"
+    volumes:
+      - whaledb-metadata:/var/lib/postgresql:rw
+    networks:
+      - whaledb
+  redis-queue:
+    container_name: whaledb-queue  
+    image: redis:latest
+    restart: unless-stopped
+    env_file:
+      - backend/.env
+    depends_on:
+      - db-metadata
+    volumes:
+      - whaledb-queue:/data:rw
+    networks:
+      - whaledb
+  backend:
+    build: 
+      context: ./infrastructure/docker/backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "8000:8000/tcp"
+    depends_on:
+      - db-metadata
+      - redis-queue
+    env_file:
+      - backend/.env
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+    networks:
+      - whaledb
+  traefik:
+    image: traefik:v3
+    container_name: whaledb-network-proxy
+    restart: unless-stopped
+    command:
+      - "--api.dashboard=true"
+      - "--providers.docker=true"
+      - "--providers.docker.exposedbydefault=false"
+      - "--entrypoints.web.address=:80"
+    ports:
+      - "80:80"
+      - "8080:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - whaledb
+  frontend:
+    build: 
+      context: ./infrastructure/docker/frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.frontend.rule=Host(`whaledb.ronakmaheshwari.tech`)"
+      - "traefik.http.routers.frontend.entrypoints=web"
+      - "traefik.http.services.frontend.loadbalancer.server.port=3000"
+    networks:
+      - whaledb
+      
+volumes:
+  whaledb-queue:
+  whaledb-metadata:
+networks:
+  whaledb:

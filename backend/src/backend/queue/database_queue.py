@@ -36,7 +36,7 @@ async def enqueue_database_creation(
     action_type: DatabaseAction
 ):
     try:
-        job = database_queue.add(
+        job = await database_queue.add(
             action_type,
             {
                 "database_id": database_id,

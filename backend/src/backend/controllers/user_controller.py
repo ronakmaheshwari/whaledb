@@ -32,7 +32,7 @@ async def register_user(data: Create_User, db: db_session):
             )
         hashed_password = hash.hash_password(data.password)
         create_user = DBUser(
-            email=data.email, password=hashed_password, user_status="ACTIVE"
+            email=data.email, password_hash=hashed_password, user_status="ACTIVE"
         )
         db.add(create_user)
         await db.commit()
@@ -133,7 +133,13 @@ async def get_user(db: db_session, user_id: str = Depends(get_current_user)):
             content={
                 "success": True,
                 "message": "User data fetched successfully",
-                "data": user,
+                "data": {
+                    "id": user.id,
+                    "email": user.email,
+                    "user_status": user.user_status.value,
+                    "created_at": user.created_at.isoformat(),
+                    "updated_at": user.updated_at.isoformat(),
+                },
             },
             status_code=status.HTTP_200_OK,
         )

@@ -1,0 +1,23 @@
+.git
+.gitignore
+
+# Python
+**/.venv
+**/__pycache__
+**/*.py[oc]
+**/*.egg-info
+**/.ruff_cache
+**/.pytest_cache
+
+# Local env / secrets
+**/.env
+
+# Core dumps
+core
+core.*
+**/core
+**/core.*
+
+# Node / frontend (not needed by backend image)
+**/node_modules
+frontend

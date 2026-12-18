@@ -22,11 +22,12 @@ async def process_job(job, token):
             return ValueError(f"Unknown job: {job.name}")
 
 
-worker = Worker(
-    DATABASE_QUEUE,
-    process_job,
-    {
-        "connection": r,
-        "concurrency": 3,
-    },
-)
+def create_worker():
+    return Worker(
+        DATABASE_QUEUE,
+        process_job,
+        {
+            "connection": r,
+            "concurrency": 3,
+        },
+    )

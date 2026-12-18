@@ -6,6 +6,9 @@ dist/
 wheels/
 *.egg-info
 
+*.prettierrc
+*.prettierignore
+
 # Virtual environments
 .venv
 

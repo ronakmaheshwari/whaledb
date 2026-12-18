@@ -1,3 +1,4 @@
+import socket
 import time
 
 import psycopg
@@ -5,9 +6,24 @@ from docker.models.containers import Container
 from fastapi.logger import logger
 
 from backend.provisioner.docker import docker, docker_client
-from backend.provisioner.postgres import repository_name
+from backend.provisioner.postgres import find_image, repository_name
 
 SECOND = 1_000_000_000
+
+def get_free_port(start: int = 5432, exclude: set[int] | None = None) -> int:
+    used = exclude or set()
+    port = start
+    while port < 65535:
+        if port in used:
+            port += 1
+            continue
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
+            try:
+                sock.bind(("0.0.0.0", port))
+                return port
+            except OSError:
+                port += 1
+    raise RuntimeError("No free host port available")
 
 def _container_name(database_id: str) -> str:
     return f"whaledb-{database_id}"
@@ -100,6 +116,7 @@ def create_postgres_container(
         logger.info(f"{container_name} not found. Creating...")
 
         try:
+            find_image(postgres_version)
             container = docker_client.containers.create(
                 image=f"{repository_name}:{postgres_version}",
                 name=container_name,

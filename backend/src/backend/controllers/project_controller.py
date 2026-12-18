@@ -94,11 +94,18 @@ async def get_project(
 
         return JSONResponse(
             content={
-                "success": False,
+                "success": True,
                 "message": "The project details were fetched",
-                "data": result,
+                "data": {
+                    "id": result.id,
+                    "name": result.name,
+                    "user_id": result.user_id,
+                    "is_deleted": result.is_deleted,
+                    "created_at": result.created_at.isoformat(),
+                    "updated_at": result.updated_at.isoformat(),
+                },
             },
-            status_code=status.HTTP_302_FOUND,
+            status_code=status.HTTP_200_OK,
         )
     except Exception as e:
         await db.rollback()

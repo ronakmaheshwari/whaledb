@@ -5,14 +5,17 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import joinedload
 
 from backend.core.database import get_db
 from backend.models.database_instances import Database_instance as DBDatabase
+from backend.models.database_instances import Database_Status
 from backend.models.projects import Projects as DBProjects
 from backend.utils.auth.middleware import get_current_user
 from backend.utils.token_generator import token_generator
 from backend.validation.database_validation import Create_database
 from backend.queue.database_queue import enqueue_database_creation, DatabaseAction
+from backend.provisioner.containers import get_free_port
 
 db_session = Annotated[AsyncSession, Depends(get_db)]
 
@@ -32,13 +35,16 @@ async def getAllDatabase(
                 DBProjects.id == project_id,
             )
         )
-        if result.scalar_one_or_none() is None:
+
+        project = result.scalar_one_or_none()
+
+        if project is None:
             return JSONResponse(
                 content={"success": False, "message": "No projects were found"},
                 status_code=status.HTTP_404_NOT_FOUND,
             )
 
-        if result.scalar_one().user_id != user_id:
+        if project.user_id != user_id:
             return JSONResponse(
                 content={
                     "success": False,
@@ -59,7 +65,7 @@ async def getAllDatabase(
                     "success": True,
                     "message": "Please create database to get all of it",
                 },
-                status_code=status.HTTP_204_NO_CONTENT,
+                status_code=status.HTTP_200_OK,
             )
 
         return JSONResponse(
@@ -91,7 +97,7 @@ async def getDatabaseDetails(
         result = await db.scalar(
             select(DBDatabase)
             .where(DBDatabase.id == database_id)
-            .join(DBProjects, DBProjects.id == DBDatabase.project_id)
+            .options(joinedload(DBDatabase.project))
         )
 
         if result == None:
@@ -116,7 +122,19 @@ async def getDatabaseDetails(
             content={
                 "success": True,
                 "message": "The given database details were fetched",
-                "data": result,
+                "data": {
+                    "id": result.id,
+                    "project_id": result.project_id,
+                    "name": result.name,
+                    "postgres_version": result.postgres_version,
+                    "container_id": result.container_id,
+                    "volume_name": result.volume_name,
+                    "internal_hostname": result.internal_hostname,
+                    "host_port": result.host_port,
+                    "status": result.status.value,
+                    "created_at": result.created_at.isoformat(),
+                    "updated_at": result.updated_at.isoformat(),
+                },
             },
             status_code=status.HTTP_200_OK,
         )
@@ -162,11 +180,23 @@ async def createDatabase(
 
         password = token_generator(10)
 
+        used_ports = set(
+            (
+                await db.execute(
+                    select(DBDatabase.host_port).where(
+                        DBDatabase.status != Database_Status.DELETED
+                    )
+                )
+            )
+            .scalars()
+            .all()
+        )
+
         add_database = DBDatabase(
             name=data.name,
             project_id=project_id,
             postgres_version=data.postgres_version,
-            host_port=5432,
+            host_port=get_free_port(exclude=used_ports),
             secret_ref=password,
         )
 
@@ -174,7 +204,7 @@ async def createDatabase(
         await db.commit()
         await db.refresh(add_database)
 
-        enqueue_database_creation(
+        await enqueue_database_creation(
             database_id=add_database.id,
             project_id=add_database.project_id,
             postgres_version=add_database.postgres_version,
@@ -208,7 +238,7 @@ async def restartDatabase(
         find_database = await db.scalar(
             select(DBDatabase)
             .where(DBDatabase.id == database_id)
-            .join(DBProjects, DBDatabase.project_id == DBProjects.id)
+            .options(joinedload(DBDatabase.project))
         )
         if find_database == None:
             return JSONResponse(
@@ -237,7 +267,7 @@ async def restartDatabase(
                 status_code=status.HTTP_400_BAD_REQUEST,
             )
 
-        enqueue_database_creation(
+        await enqueue_database_creation(
             database_id=find_database.id,
             project_id=find_database.project_id,
             postgres_version=find_database.postgres_version,
@@ -268,7 +298,7 @@ async def stopDatabase(
         find_database = await db.scalar(
             select(DBDatabase)
             .where(DBDatabase.id == database_id)
-            .join(DBProjects, DBDatabase.project_id == DBProjects.id)
+            .options(joinedload(DBDatabase.project))
         )
         if find_database == None:
             return JSONResponse(
@@ -297,7 +327,7 @@ async def stopDatabase(
                 status_code=status.HTTP_400_BAD_REQUEST,
             )
 
-        enqueue_database_creation(
+        await enqueue_database_creation(
             database_id=find_database.id,
             project_id=find_database.project_id,
             postgres_version=find_database.postgres_version,
@@ -327,7 +357,7 @@ async def deleteDatabase(
         find_database = await db.scalar(
             select(DBDatabase)
             .where(DBDatabase.id == database_id)
-            .join(DBProjects, DBDatabase.project_id == DBProjects.id)
+            .options(joinedload(DBDatabase.project))
         )
         if find_database == None:
             return JSONResponse(
@@ -356,7 +386,7 @@ async def deleteDatabase(
                 status_code=status.HTTP_400_BAD_REQUEST,
             )
 
-        enqueue_database_creation(
+        await enqueue_database_creation(
             database_id=find_database.id,
             project_id=find_database.project_id,
             postgres_version=find_database.postgres_version,

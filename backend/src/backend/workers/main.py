@@ -3,10 +3,11 @@ import multiprocessing
 import os
 import signal
 
-from backend.workers.worker import worker
+from backend.workers.worker import create_worker
 
 
 async def main():
+    worker = create_worker()
     shutdown_event = asyncio.Event()
     loop = asyncio.get_running_loop()
 
